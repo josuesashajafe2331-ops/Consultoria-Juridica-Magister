@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Ubicación y Sedes</h1>
+        <p class="page-subtitle">Sede principal en el Centro Histórico de Lima y oficinas descentralizadas</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="two-col-grid">
+            <div class="map-frame">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.8598418381534!2d-77.0319!3d-12.0514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b7b1f1b1b1%3A0x0!2sJr.%20Carabaya%201128%2C%20Lima!5e0!3m2!1ses!2spe!4v1700000000000"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="info-stack">
+                <div class="info-box">
+                    <h4>Dirección Principal</h4>
+                    <p>Jr. Carabaya 1128, Oficina 216 — Cercado de Lima, Perú (Frente al Palacio de Justicia / Paseo de los Héroes Navales).</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Accesibilidad y Transporte</h4>
+                    <p><strong>Metropolitano:</strong> Estación Central (a 2 minutos a pie)<br>
+                    <strong>Corredores y Transporte Público:</strong> Av. Paseo de la República y Av. Wilson<br>
+                    <strong>Taxi / Aplicativos:</strong> Acceso directo por Jr. Carabaya</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Estacionamiento</h4>
+                    <p>Playas de estacionamiento vigiladas disponibles a menos de una cuadra de nuestra oficina principal.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Horario de Atención</h4>
+                    <p><strong>Lunes a Viernes:</strong> 9:00 a.m. – 7:00 p.m.<br>
+                    <strong>Sábados:</strong> 9:00 a.m. – 1:00 p.m.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Cobertura Nacional</span>
+            <h2 class="section-title">Nuestras Oficinas en el Perú</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="offices-grid">
+            <article class="office-card">
+                <h3>Lima — Sede Principal</h3>
+                <p>Jr. Carabaya 1128, Of. 216, Cercado de Lima</p>
+                <p>Tel: +51 (01) 555-1234 / 970 878 920</p>
+                <p>Lun – Vie: 9:00 – 19:00</p>
+            </article>
+
+            <article class="office-card">
+                <h3>Sede Arequipa</h3>
+                <p>Calle Mercaderes 321, Cercado de Arequipa</p>
+                <p>Tel: +51 (054) 555-5678</p>
+                <p>Lun – Vie: 9:00 – 18:00</p>
+            </article>
+
+            <article class="office-card">
+                <h3>Sede Trujillo</h3>
+                <p>Jr. Pizarro 456, Centro Histórico, Trujillo</p>
+                <p>Tel: +51 (044) 555-9012</p>
+                <p>Lun – Vie: 9:00 – 18:00</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
