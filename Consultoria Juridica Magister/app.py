@@ -216,19 +216,19 @@ def init_db():
         # 5. Staff de abogados
         if Abogado.query.count() == 0:
             staff = [
-                Abogado(nombre="Dr. Carlos Arana", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Especialista en litigación oral y defensa penal.", imagen="DR.ARANA.png", orden=1),
-                Abogado(nombre="Dr. Giancarlo Mio", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Defensa técnica en procesos penales complejos.", imagen="DR.GIANCARLOMIO.png", orden=2),
-                Abogado(nombre="Dra. Rosemarie Zea", cargo="Abogada Asociada", especialidad="Materia Civil", descripcion="Especialista en derecho civil, contratos y familia.", imagen="DRA. ROSEMERY.png", orden=3),
-                Abogado(nombre="Dr. Rudy Berrocal", cargo="Abogado Asociado", especialidad="Materia Constitucional", descripcion="Especialista en garantías constitucionales y derecho público.", imagen="DR.RUBY BERROCEL.png", orden=4),
-                Abogado(nombre="Dr. Alfredo Roca", cargo="Abogado Asociado", especialidad="Empresarial, Concursal y Tributaria", descripcion="Asesor tributarista y corporativo empresarial.", imagen="DR.ALFREDO ROCA.png", orden=5),
+                Abogado(nombre="Carlos Arana", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Especialista en litigación oral y defensa penal.", imagen="DR.ARANA.png", orden=1),
+                Abogado(nombre="Giancarlo Mio", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Defensa técnica en procesos penales complejos.", imagen="DR.GIANCARLOMIO.png", orden=2),
+                Abogado(nombre="Rosemarie Zea", cargo="Abogada Asociada", especialidad="Materia Civil", descripcion="Especialista en derecho civil, contratos y familia.", imagen="DRA. ROSEMERY.png", orden=3),
+                Abogado(nombre="Rudy Berrocal", cargo="Abogado Asociado", especialidad="Materia Constitucional", descripcion="Especialista en garantías constitucionales y derecho público.", imagen="DR.RUBY BERROCEL.png", orden=4),
+                Abogado(nombre="Alfredo Roca", cargo="Abogado Asociado", especialidad="Empresarial, Concursal y Tributaria", descripcion="Asesor tributarista y corporativo empresarial.", imagen="DR.ALFREDO ROCA.png", orden=5),
                 Abogado(nombre="Especialista Corporativo", cargo="Área Corporativa", especialidad="Corporativo - Empresarial", descripcion="Gestión societaria y gobierno corporativo.", imagen="EMPRESARIAL.png", orden=6),
-                Abogado(nombre="Dr. Alan Seclén", cargo="Abogado Asociado", especialidad="Civil - Procesalista", descripcion="Litigios civiles y estrategia procesal.", imagen="PROCESALISTA.png", orden=7),
-                Abogado(nombre="Dra. Adriana", cargo="Abogada Asociada", especialidad="Notarial - Registral", descripcion="Maestría en derecho notarial y registral.", imagen="ADRIANA.png", orden=8),
-                Abogado(nombre="Dr. Javier Valladares", cargo="Abogado Asociado", especialidad="Materia Notarial y Registral", descripcion="Saneamiento de predios y actos notariales.", imagen="DR.JAVIER VALLADARES.png", orden=9),
-                Abogado(nombre="Dra. Tatiana", cargo="Abogada Asociada", especialidad="Materia Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
+                Abogado(nombre="Alan Seclén", cargo="Abogado Asociado", especialidad="Civil - Procesalista", descripcion="Litigios civiles y estrategia procesal.", imagen="PROCESALISTA.png", orden=7),
+                Abogado(nombre="Adriana", cargo="Abogada Asociada", especialidad="Notarial - Registral", descripcion="Maestría en derecho notarial y registral.", imagen="ADRIANA.png", orden=8),
+                Abogado(nombre="Javier Valladares", cargo="Abogado Asociado", especialidad="Materia Notarial y Registral", descripcion="Saneamiento de predios y actos notariales.", imagen="DR.JAVIER VALLADARES.png", orden=9),
+                Abogado(nombre="Tatiana", cargo="Abogada Asociada", especialidad="Materia Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
                 Abogado(nombre="Bianca", cargo="Practicante Legal", especialidad="Notarial y Registral", descripcion="Apoyo en gestión notarial y trámites registrales.", imagen="DRA.BIANCA.png", orden=11),
-                Abogado(nombre="Dr. Carlos Bazán Valladares", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Especialista en derecho procesal penal.", imagen="MATERIAPENAL.png", orden=12),
-                Abogado(nombre="Dr. Amado Cceya Sevincha", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Defensa penal y litigación estratégica.", imagen="ESPECIALIDADPENAL.png", orden=13),
+                Abogado(nombre="Carlos Bazán Valladares", cargo="Abogado Asociado", especialidad="Materia Penal", descripcion="Especialista en derecho procesal penal.", imagen="MATERIAPENAL.png", orden=12),
+                Abogado(nombre="Amado Cceya Sevincha", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Defensa penal y litigación estratégica.", imagen="ESPECIALIDADPENAL.png", orden=13),
                 Abogado(nombre="Especialista Constitucional", cargo="Abogado Asociado", especialidad="Materia Constitucional", descripcion="Procesos constitucionales y tutela de derechos.", imagen="CONSTITUCIONALISTA.png", orden=14),
             ]
             db.session.add_all(staff)
