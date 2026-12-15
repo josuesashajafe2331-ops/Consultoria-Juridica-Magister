@@ -130,12 +130,12 @@ def init_db():
                 CasoExito(
                     titulo="Absolución Penal en Caso Complejo",
                     descripcion="Logramos demostrar la inocencia de nuestro cliente tras un largo proceso de investigación fiscal en Lima.",
-                    abogado_cargo="Dr. Carlos Arana",
+                    abogado_cargo="Carlos Arana",
                 ),
                 CasoExito(
                     titulo="Recuperación Patrimonial Empresarial",
                     descripcion="Recuperamos los activos estratégicos de una empresa familiar tras un arbitraje comercial exitoso.",
-                    abogado_cargo="Dr. Alfredo Roca",
+                    abogado_cargo="Alfredo Roca",
                 ),
                 CasoExito(
                     titulo="Blindaje Contractual Corporativo",
