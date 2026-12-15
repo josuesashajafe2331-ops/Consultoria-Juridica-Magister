@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Staff de Abogados Especialistas</h1>
+        <p class="page-subtitle">Consultoría Magister Saraya S.A.C. — Sedes Lima, Arequipa y Trujillo</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Dirección Ejecutiva</span>
+            <h2 class="section-title">Presidencia del Directorio</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="director-wrapper">
+            <div class="director-card">
+                <div class="director-photo">
+                    <img src="{{ url_for('static', filename='img/DoctorAbogado.png') }}" alt="Presidente del Directorio">
+                </div>
+                <h3>Presidente del Directorio</h3>
+                <p>Fundador de la Consultoría Staff de Abogados Magister Saraya S.A.C.</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 20px;">
+            <span class="section-tag">Equipo Legal</span>
+            <h2 class="section-title">Abogados que Conforman el Estudio</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="lawyers-grid">
+            {% for ab in staff %}
+            <article class="lawyer-card">
+                <div class="lawyer-photo">
+                    <img src="{{ url_for('static', filename='img/' + (ab.imagen or 'DoctorAbogado.png')) }}" alt="{{ ab.nombre }}">
+                </div>
+                <span class="lawyer-role-label">{{ ab.cargo }}</span>
+                <h4>{{ ab.nombre }}</h4>
+                <span class="specialty-badge">{{ ab.especialidad }}</span>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Organización por Áreas</span>
+            <h2 class="section-title">Staff de Abogados por Materia y Sucursales</h2>
+            <p class="section-subtitle">Consultoría Magister Saraya S.A.C. Lima - Perú y Sucursales Arequipa - Trujillo</p>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="formal-table">
+                    <thead>
+                        <tr>
+                            <th>Materia / Especialidad</th>
+                            <th>Abogados Integrantes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="materia-col">Materia Constitucional</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Juan Carlos (Ex-Fiscal)</li>
+                                    <li>Dr. Rudy Berrocal</li>
+                                    <li>Dr. Arana</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Civil</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Rudy Berrocal</li>
+                                    <li>Dr. Alan Seclén</li>
+                                    <li>Dr. José Luis Calero</li>
+                                    <li>Dra. Rosemarie Zea</li>
+                                    <li>Dr. Adolfo Nina</li>
+                                    <li>Dra. Tatiana</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Penal</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Giancarlo Mio</li>
+                                    <li>Dr. Amado Cceya Sevincha</li>
+                                    <li>Dr. Carlos Arana</li>
+                                    <li>Dr. Carlos Bazán Valladares</li>
+                                    <li>Dr. Mario Pérez Cueva</li>
+                                    <li>Dr. Evangelista Rojas</li>
+                                    <li>Dr. Zúñiga (Ex-Fiscal)</li>
+                                    <li>Dr. Jorge Chacón</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Notarial y Registral</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Oros (Notario)</li>
+                                    <li>Dra. Adriana (Maestría)</li>
+                                    <li>Dr. Mario Pastor (Notaría)</li>
+                                    <li>Dr. Jean Carlos De la Iglesia</li>
+                                    <li>Dr. Javier Valladares</li>
+                                    <li>Dra. Bianca</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Laboral</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Jesús Villar</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Corporativo, Empresarial y Concursal</td>
+                            <td>
+                                <ul>
+                                    <li>Dr. Mario Saraya López</li>
+                                    <li>Dr. Gustavo</li>
+                                    <li>Dra. Claudia</li>
+                                    <li>Dr. Martín</li>
+                                    <li>Dr. Alfredo Roca (Tributarista Empresarial)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo | Magister Saraya S.A.C.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0F1217;
+            --bg-card: #171B22;
+            --bg-hover: #1F252E;
+            --granate: #7A0C18;
+            --granate-hover: #991B29;
+            --dorado: #C9A227;
+            --texto: #F1F5F9;
+            --muted: #94A3B8;
+            --borde: #2A313C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-main); color: var(--texto); display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 260px; background: var(--bg-card); border-right: 1px solid var(--borde);
+            display: flex; flex-direction: column; z-index: 1000; transition: transform 0.3s ease;
+        }
+        .sidebar-brand {
+            padding: 24px 20px; background: linear-gradient(135deg, #4E060E, var(--granate));
+            border-bottom: 2px solid var(--dorado); text-align: center;
+        }
+        .sidebar-brand h2 { font-family: 'Cormorant Garamond', serif; color: var(--dorado); font-size: 1.65rem; letter-spacing: 2px; }
+        .sidebar-brand span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: #fff; opacity: 0.9; }
+
+        .nav-links { list-style: none; padding: 20px 0; flex: 1; }
+        .nav-links a {
+            display: block; padding: 13px 24px; color: var(--muted); text-decoration: none;
+            font-size: 0.9rem; border-left: 3px solid transparent; transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--bg-hover); color: var(--dorado); border-left-color: var(--dorado);
+        }
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--borde); }
+        .btn-logout {
+            display: block; text-align: center; padding: 10px; background: var(--granate);
+            color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.86rem; font-weight: 600;
+        }
+        .btn-logout:hover { background: var(--granate-hover); }
+
+        .main { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
+        .topbar {
+            background: var(--bg-card); padding: 16px 28px; border-bottom: 1px solid var(--borde);
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .menu-btn {
+            display: none; background: none; border: 1px solid var(--dorado); color: var(--dorado);
+            padding: 6px 12px; border-radius: 4px; cursor: pointer;
+        }
+        .pill {
+            background: rgba(201, 162, 39, 0.14); color: var(--dorado); border: 1px solid var(--dorado);
+            padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        .container { padding: 28px; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+        .alert { padding: 12px 18px; border-radius: 6px; margin-bottom: 22px; font-size: 0.9rem; }
+        .alert-success { background: rgba(16, 185, 129, 0.16); border: 1px solid #10B981; color: #6EE7B7; }
+        .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid #EF4444; color: #FCA5A5; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 30px; }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--borde); border-top: 3px solid var(--granate);
+            border-radius: 8px; padding: 20px;
+        }
+        .stat-card.gold { border-top-color: var(--dorado); }
+        .stat-label { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.6px; }
+        .stat-val { font-size: 1.9rem; font-weight: 700; margin-top: 6px; color: #fff; }
+
+        .panel { background: var(--bg-card); border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 30px; overflow: hidden; }
+        .panel-head {
+            padding: 16px 22px; background: rgba(122, 12, 24, 0.24); border-bottom: 1px solid var(--borde);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .panel-head h3 { color: var(--dorado); font-size: 1.05rem; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.87rem; text-align: left; }
+        th { background: #12151B; color: var(--muted); padding: 13px 18px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+        td { padding: 13px 18px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+        tr:hover td { background: var(--bg-hover); }
+
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 600; display: inline-block; }
+        .b-pendiente { background: rgba(234, 179, 8, 0.18); color: #FACC15; border: 1px solid #FACC15; }
+        .b-proceso { background: rgba(59, 130, 246, 0.18); color: #60A5FA; border: 1px solid #60A5FA; }
+        .b-atendido { background: rgba(34, 197, 94, 0.18); color: #4ADE80; border: 1px solid #4ADE80; }
+        .b-admin { background: rgba(201, 162, 39, 0.2); color: var(--dorado); }
+        .b-cliente { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
+
+        select { background: var(--bg-main); color: #fff; border: 1px solid var(--borde); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; }
+        .btn-sm { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.78rem; font-weight: 600; }
+        .btn-gold { background: var(--dorado); color: #000; }
+        .btn-del { background: #991B1B; color: #fff; margin-left: 4px; }
+
+        @media (max-width: 820px) {
+            .sidebar { position: fixed; height: 100%; transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .menu-btn { display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <h2>MAGISTER</h2>
+        <span>Administración Jurídica</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#resumen" class="active">Resumen General</a></li>
+        <li><a href="#solicitudes">Solicitudes de Trámites</a></li>
+        <li><a href="#mensajes">Mensajes de Contacto</a></li>
+        <li><a href="#usuarios">Usuarios Registrados</a></li>
+        <li><a href="{{ url_for('index') }}">Ir al Sitio Web</a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar Sesión</a>
+    </div>
+</aside>
+
+<div class="main">
+    <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menú</button>
+            <h1 style="font-size: 1.05rem;">Panel de Control Administrativo</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="pill">BD: {{ db_engine }}</span>
+            <span class="pill">{{ usuario_actual.nombre }}</span>
+        </div>
+    </header>
+
+    <div class="container" id="resumen">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="stats-grid">
+            <div class="stat-card gold">
+                <div class="stat-label">Casos Pendientes</div>
+                <div class="stat-val">{{ pendientes }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Solicitudes y Consultas</div>
+                <div class="stat-val">{{ total_solicitudes }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Usuarios Registrados</div>
+                <div class="stat-val">{{ total_usuarios }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Sede Principal</div>
+                <div class="stat-val" style="font-size: 1.15rem; padding-top: 8px; color: var(--dorado);">Jr. Carabaya 1128</div>
+            </div>
+        </div>
+
+        <!-- SOLICITUDES DE SERVICIOS -->
+        <div class="panel" id="solicitudes">
+            <div class="panel-head">
+                <h3>Solicitudes de Trámites y Servicios Jurídicos</h3>
+                <span style="font-size: 0.8rem; color: var(--muted);">{{ solicitudes|length }} registros</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Trámite Solicitado</th>
+                            <th>Detalle del Caso</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in solicitudes %}
+                        <tr>
+                            <td style="white-space: nowrap; color: var(--muted); font-size: 0.8rem;">{{ s.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td><strong>{{ s.nombre }}</strong></td>
+                            <td>
+                                <div>{{ s.email }}</div>
+                                <small style="color: var(--dorado);">{{ s.telefono }}</small>
+                            </td>
+                            <td><span style="font-weight: 600;">{{ s.tramite.categoria }} — {{ s.tramite.titulo }}</span></td>
+                            <td style="max-width: 280px; font-size: 0.83rem;">{{ s.detalle }}</td>
+                            <td>
+                                <span class="badge {% if s.estado == 'Atendido' %}b-atendido{% elif s.estado == 'En Proceso' %}b-proceso{% else %}b-pendiente{% endif %}">
+                                    {{ s.estado }}
+                                </span>
+                            </td>
+                            <td style="white-space: nowrap;">
+                                <form method="POST" style="display: inline-flex; gap: 4px;">
+                                    <input type="hidden" name="accion" value="cambiar_estado_solicitud">
+                                    <input type="hidden" name="id" value="{{ s.id }}">
+                                    <select name="nuevo_estado">
+                                        <option value="Pendiente" {% if s.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                                        <option value="En Proceso" {% if s.estado == 'En Proceso' %}selected{% endif %}>En Proceso</option>
+                                        <option value="Atendido" {% if s.estado == 'Atendido' %}selected{% endif %}>Atendido</option>
+                                    </select>
+                                    <button type="submit" class="btn-sm btn-gold">Guardar</button>
+                                </form>
+                                <form method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar esta solicitud?');">
+                                    <input type="hidden" name="accion" value="eliminar_solicitud">
+                                    <input type="hidden" name="id" value="{{ s.id }}">
+                                    <button type="submit" class="btn-sm btn-del">✕</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 28px; color: var(--muted);">No hay solicitudes registradas aún.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MENSAJES DE CONTACTO -->
+        <div class="panel" id="mensajes">
+            <div class="panel-head">
+                <h3>Mensajes del Formulario de Contacto</h3>
+                <span style="font-size: 0.8rem; color: var(--muted);">{{ mensajes|length }} mensajes</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Remitente</th>
+                            <th>Contacto / Preferencia</th>
+                            <th>Área Legal</th>
+                            <th>Mensaje</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in mensajes %}
+                        <tr>
+                            <td style="white-space: nowrap; color: var(--muted); font-size: 0.8rem;">{{ m.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td><strong>{{ m.nombre }} {{ m.apellido }}</strong></td>
+                            <td>
+                                <div>{{ m.email }}</div>
+                                <small style="color: var(--dorado);">{{ m.telefono }} ({{ m.preferencia }})</small>
+                            </td>
+                            <td>{{ m.servicio }}</td>
+                            <td style="max-width: 280px; font-size: 0.83rem;">{{ m.mensaje }}</td>
+                            <td>
+                                <span class="badge {% if m.estado == 'Atendido' %}b-atendido{% else %}b-pendiente{% endif %}">
+                                    {{ m.estado }}
+                                </span>
+                            </td>
+                            <td style="white-space: nowrap;">
+                                <form method="POST" style="display: inline-flex; gap: 4px;">
+                                    <input type="hidden" name="accion" value="cambiar_estado_mensaje">
+                                    <input type="hidden" name="id" value="{{ m.id }}">
+                                    <select name="nuevo_estado">
+                                        <option value="Pendiente" {% if m.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                                        <option value="Atendido" {% if m.estado == 'Atendido' %}selected{% endif %}>Atendido</option>
+                                    </select>
+                                    <button type="submit" class="btn-sm btn-gold">Guardar</button>
+                                </form>
+                                <form method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar este mensaje?');">
+                                    <input type="hidden" name="accion" value="eliminar_mensaje">
+                                    <input type="hidden" name="id" value="{{ m.id }}">
+                                    <button type="submit" class="btn-sm btn-del">✕</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 28px; color: var(--muted);">No hay mensajes de contacto registrados aún.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- USUARIOS REGISTRADOS -->
+        <div class="panel" id="usuarios">
+            <div class="panel-head">
+                <h3>Usuarios Registrados en la Plataforma</h3>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Correo Electrónico</th>
+                            <th>Rol</th>
+                            <th>Permisos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in usuarios %}
+                        <tr>
+                            <td>#{{ u.id }}</td>
+                            <td><strong>{{ u.nombre }}</strong></td>
+                            <td>{{ u.email }}</td>
+                            <td>
+                                <span class="badge {% if u.rol == 'admin' %}b-admin{% else %}b-cliente{% endif %}">
+                                    {{ u.rol|upper }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST" style="display: inline-flex; gap: 6px;">
+                                    <input type="hidden" name="accion" value="cambiar_rol">
+                                    <input type="hidden" name="id" value="{{ u.id }}">
+                                    <select name="nuevo_rol">
+                                        <option value="cliente" {% if u.rol != 'admin' %}selected{% endif %}>Cliente</option>
+                                        <option value="admin" {% if u.rol == 'admin' %}selected{% endif %}>Administrador</option>
+                                    </select>
+                                    <button type="submit" class="btn-sm btn-gold">Actualizar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
