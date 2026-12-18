@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Staff de Abogados Especialistas</h1>
+        <p class="page-subtitle">Consultoría Jurídica Magister Saraya S.A.C.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Dirección Ejecutiva</span>
+            <h2 class="section-title">Presidencia del Directorio</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="director-wrapper">
+            <div class="director-card">
+                <div class="director-photo">
+                    <img src="{{ url_for('static', filename='img/DoctorAbogado.png') }}" alt="Mario Saraya López, Presidente del Directorio">
+                </div>
+                <span class="director-role">Presidente del Directorio</span>
+                <h3>Mario Saraya López</h3>
+                <p>Fundador de la Consultoría Jurídica Magister Saraya S.A.C.</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 20px;">
+            <span class="section-tag">Equipo Legal</span>
+            <h2 class="section-title">Abogados que Conforman la Consultoría</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="lawyers-grid">
+            {% for ab in staff %}
+            <article class="lawyer-card">
+                <div class="lawyer-photo">
+                    <img src="{{ url_for('static', filename='img/' + (ab.imagen or 'DoctorAbogado.png')) }}" alt="{{ ab.nombre|sin_titulo }}">
+                </div>
+                <span class="lawyer-role-label">{{ ab.cargo }}</span>
+                <h4>{{ ab.nombre|sin_titulo }}</h4>
+                <span class="specialty-badge">{{ ab.especialidad }}</span>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Organización por Áreas</span>
+            <h2 class="section-title">Staff de Abogados por Materia y Sucursales</h2>
+            <p class="section-subtitle">Consultoría Jurídica Magister Saraya S.A.C. Lima - Perú</p>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="formal-table">
+                    <thead>
+                        <tr>
+                            <th>Materia / Especialidad</th>
+                            <th>Abogados Integrantes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="materia-col">Materia Constitucional</td>
+                            <td>
+                                <ul>
+                                    <li>Juan Carlos (Ex-Fiscal)</li>
+                                    <li>Rudy Berrocal</li>
+                                    <li>Arana</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Civil</td>
+                            <td>
+                                <ul>
+                                    <li>Rudy Berrocal</li>
+                                    <li>Alan Seclén</li>
+                                    <li>José Luis Calero</li>
+                                    <li>Rosemarie Zea</li>
+                                    <li>Adolfo Nina</li>
+                                    <li>Tatiana Jimenéz Calvi</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Penal</td>
+                            <td>
+                                <ul>
+                                    <li>Giancarlo Mio</li>
+                                    <li>Amado Cceya Sevincha</li>
+                                    <li>Carlos Arana</li>
+                                    <li>Carlos Bazán Valladares</li>
+                                    <li>Mario Pérez Cueva</li>
+                                    <li>Evangelista Rojas</li>
+                                    <li>Zúñiga (Ex-Fiscal)</li>
+                                    <li>Jorge Chacón</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Notarial y Registral</td>
+                            <td>
+                                <ul>
+                                    <li>Oros (Notario)</li>
+                                    <li>Adriana (Maestría)</li>
+                                    <li>Mario Pastor (Notaría)</li>
+                                    <li>Jean Carlos De la Iglesia</li>
+                                    <li>Javier Valladares</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Materia Laboral</td>
+                            <td>
+                                <ul>
+                                    <li>Jesús Villar</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="materia-col">Corporativo, Empresarial y Concursal</td>
+                            <td>
+                                <ul>
+                                    <li>Mario Saraya López</li>
+                                    <li>Gustavo</li>
+                                    <li>Claudia Reyes Sayas (Directora de Operaciones)</li>
+                                    <li>Martín</li>
+                                    <li>Alfredo Roca (Tributarista Empresarial)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
