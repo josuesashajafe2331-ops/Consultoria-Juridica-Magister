@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Contáctenos</h1>
+        <p class="page-subtitle">Agende una consulta y reciba asesoría jurídica personalizada</p>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="two-col-grid">
+            <div class="info-stack">
+                <div class="info-box">
+                    <h4>Oficina Central</h4>
+                    <p><a href="https://www.google.com/maps/search/?api=1&query=Jr.+Carabaya+1128,+Cercado+de+Lima,+Per%C3%BA" target="_blank" rel="noopener">Jr. Carabaya 1128, Oficina 216<br>Cercado de Lima — Perú</a></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Correo Institucional</h4>
+                    <p><a href="mailto:estudiomagister1@gmail.com">estudiomagister1@gmail.com</a></p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Atención por WhatsApp</h4>
+                    <p><a href="tel:+51970878920">+51 970 878 920</a> · Respuesta directa en horario de oficina</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Horario de Atención</h4>
+                    <p>Lunes a Viernes: 9:00 – 19:00<br>Sábados: 9:00 – 13:00</p>
+                </div>
+            </div>
+
+            <div class="form-card" id="consulta">
+                <h3 class="form-title">Envíenos su Consulta</h3>
+                <p class="form-subtitle">Complete el formulario y un abogado especialista se comunicará con usted en menos de 24 horas.</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% if usuario_actual %}
+                <form method="POST" action="{{ url_for('contacto') }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" required value="{{ form_data.get('nombre', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apellido">Apellido *</label>
+                            <input type="text" id="apellido" name="apellido" class="form-control" required value="{{ form_data.get('apellido', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" class="form-control" required value="{{ form_data.get('email', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" class="form-control" required value="{{ form_data.get('telefono', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="servicio">Área Legal *</label>
+                            <select id="servicio" name="servicio" class="form-control" required>
+                                <option value="" disabled {% if not form_data.get('servicio') %}selected{% endif %}>Seleccione un área...</option>
+                                {% for valor, etiqueta in [('Constitucional','Derecho Constitucional'),('Civil y Familia','Derecho Civil y Familia'),('Penal','Derecho Penal'),('Laboral','Derecho Laboral'),('Notarial y Registral','Derecho Notarial y Registral'),('Corporativo y Empresarial','Corporativo y Empresarial'),('Otro','Otra Materia')] %}
+                                <option value="{{ valor }}" {% if form_data.get('servicio') == valor %}selected{% endif %}>{{ etiqueta }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="preferencia">Medio de Contacto Preferido</label>
+                            <select id="preferencia" name="preferencia" class="form-control">
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Llamada telefónica">Llamada telefónica</option>
+                                <option value="Correo electrónico">Correo electrónico</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="mensaje">Detalle de su Consulta *</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" class="form-control" required>{{ form_data.get('mensaje', '') }}</textarea>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="privacidad" name="privacidad" required>
+                        <label for="privacidad">Acepto la política de privacidad y el tratamiento confidencial de mis datos personales *</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Enviar Consulta Jurídica</button>
+                </form>
+                {% else %}
+                <div class="login-gate">
+                    <p>Para enviarnos una consulta y conversar con un abogado en el chat, necesita iniciar sesión.</p>
+                    <div class="login-gate-actions">
+                        <a class="btn btn-primary" href="{{ url_for('login', next=url_for('contacto')) }}">Iniciar Sesión</a>
+                        <a class="btn btn-outline-dark" href="{{ url_for('registro') }}">Crear Cuenta</a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
