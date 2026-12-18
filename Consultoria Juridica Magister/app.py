@@ -224,7 +224,7 @@ def init_db():
         if Abogado.query.count() == 0:
             staff = [
                 Abogado(nombre="Carlos Arana", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Especialista en litigación oral y defensa penal.", imagen="DR.ARANA.png", orden=1),
-                Abogado(nombre="Giancarlo Mio", cargo="Abogado Asociado", especialidad="EspecialidadPenal", descripcion="Defensa técnica en procesos penales complejos.", imagen="DR.GIANCARLOMIO.png", orden=2),
+                Abogado(nombre="Giancarlo Mio", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Defensa técnica en procesos penales complejos.", imagen="DR.GIANCARLOMIO.png", orden=2),
                 Abogado(nombre="Rosemarie Zea", cargo="Abogada Asociada", especialidad="Especialidad Civil", descripcion="Especialista en derecho civil, contratos y familia.", imagen="DRA. ROSEMERY.png", orden=3),
                 Abogado(nombre="Rudy Berrocal", cargo="Abogado Asociado", especialidad="Especialidad Constitucional", descripcion="Especialista en garantías constitucionales y derecho público.", imagen="DR.RUBY BERROCEL.png", orden=4),
                 Abogado(nombre="Alfredo Roca", cargo="Abogado Asociado", especialidad="Especialidad Empresarial, Concursal y Tributaria", descripcion="Asesor tributarista y corporativo empresarial.", imagen="DR.ALFREDO ROCA.png", orden=5),
@@ -232,7 +232,7 @@ def init_db():
                 Abogado(nombre="Alan Secién", cargo="Abogado Asociado", especialidad="Especialidad Civil - Procesalista", descripcion="Litigios civiles y estrategia procesal.", imagen="PROCESALISTA.png", orden=7),
                 Abogado(nombre="Adriana", cargo="Abogada Asociada", especialidad="Especialidad Notarial - Registral", descripcion="Maestría en derecho notarial y registral.", imagen="ADRIANA.png", orden=8),
                 Abogado(nombre="Javier Valladares", cargo="Abogado Asociado", especialidad="Especialidad Notarial y Registral", descripcion="Saneamiento de predios y actos notariales.", imagen="DR.JAVIER VALLADARES.png", orden=9),
-                Abogado(nombre="Tatiana Calvi", cargo="Abogada Asociada", especialidad="Especialidad Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
+                Abogado(nombre="Tatiana Jimenez Calvi", cargo="Abogada Asociada", especialidad="Especialidad Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
                 Abogado(nombre="Carlos Bazán Valladares", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Especialista en derecho procesal penal.", imagen="MATERIAPENAL.png", orden=12),
                 Abogado(nombre="Amado Cceya Sevincha", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Defensa penal y litigación estratégica.", imagen="ESPECIALIDADPENAL.png", orden=13),
                 Abogado(nombre="Especialista Constitucional", cargo="Abogado Asociado", especialidad="Especialidad Constitucional", descripcion="Procesos constitucionales y tutela de derechos.", imagen="CONSTITUCIONALISTA.png", orden=14),
