@@ -250,7 +250,7 @@ def init_db():
         if not Abogado.query.filter_by(nombre="Claudia Reyes Sayas").first():
             db.session.add(Abogado(
                 nombre="Claudia Reyes Sayas", cargo="Directora de Operaciones",
-                especialidad="Corporativo, Empresarial y Concursal",
+                especialidad="Especialidad Corporativo, Empresarial y Concursal",
                 descripcion="Dirección de operaciones y gestión de casos corporativos y empresariales.",
                 imagen="CLAUDIA.jpg", orden=6,
             ))
