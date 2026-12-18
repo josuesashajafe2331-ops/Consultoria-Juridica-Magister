@@ -15,7 +15,7 @@ def _slug(texto):
 
 _AREAS = [
     {
-        "titulo": "Materia Constitucional",
+        "titulo": "Especialidad Constitucional",
         "concepto": "El Derecho Constitucional protege los derechos fundamentales de toda persona frente a actos del Estado o de particulares que los amenacen o vulneren. Sus procesos (hábeas corpus, amparo, hábeas data, cumplimiento e inconstitucionalidad) son vías rápidas y especiales que se resuelven ante el Poder Judicial y el Tribunal Constitucional.",
         "descripcion": "Hábeas corpus, amparo y acciones de inconstitucionalidad para proteger sus derechos fundamentales.",
         "imagen": "img/materias/constitucional.jpg",
@@ -42,7 +42,7 @@ _AREAS = [
         ],
     },
     {
-        "titulo": "Materia Civil y Familia",
+        "titulo": "Especialidad Civil y Familia",
         "concepto": "El Derecho Civil regula las relaciones entre personas y sus bienes: propiedad, contratos, herencias y obligaciones. El Derecho de Familia se ocupa del matrimonio, los hijos, los alimentos, la tenencia y la protección de los miembros de la familia.",
         "descripcion": "Contratos, divorcios, alimentos, tenencia, sucesiones y desalojos para cuidar su familia y patrimonio.",
         "imagen": "img/materias/civil-familia.jpg",
@@ -72,7 +72,7 @@ _AREAS = [
         ],
     },
     {
-        "titulo": "Materia Penal",
+        "titulo": "Especialidad Penal",
         "concepto": "El Derecho Penal define los delitos y las penas, y el proceso penal es el camino por el que el Estado investiga y juzga a quien se acusa de cometerlos. La defensa protege al investigado o acusado, y el patrocinio acompaña a la víctima para que se sancione al responsable y se repare el daño.",
         "descripcion": "Defensa desde la investigación fiscal hasta el juicio oral y la casación, y patrocinio de víctimas.",
         "imagen": "img/materias/penal.jpg",
@@ -99,7 +99,7 @@ _AREAS = [
         ],
     },
     {
-        "titulo": "Materia Laboral",
+        "titulo": "Especialidad Laboral",
         "concepto": "El Derecho Laboral regula la relación entre trabajadores y empleadores: contratos, remuneraciones, beneficios sociales, despidos y seguridad social. Busca equilibrar esa relación y garantizar condiciones de trabajo justas y el acceso a una pensión.",
         "descripcion": "Beneficios sociales, reposición por despido arbitrario, pensiones y defensa ante SUNAFIL.",
         "imagen": "img/materias/laboral.jpg",
@@ -126,7 +126,7 @@ _AREAS = [
         ],
     },
     {
-        "titulo": "Materia Notarial y Registral",
+        "titulo": "Especialidad Notarial y Registral",
         "concepto": "El Derecho Notarial da fe pública a actos y contratos mediante escrituras, actas y poderes ante notario. El Derecho Registral los inscribe en Registros Públicos (SUNARP) para que sean oponibles frente a terceros y den seguridad jurídica a la propiedad y a las personas jurídicas.",
         "descripcion": "Escrituras públicas, sucesiones notariales y saneamiento de predios ante SUNARP.",
         "imagen": "img/materias/notarial-registral.jpg",
