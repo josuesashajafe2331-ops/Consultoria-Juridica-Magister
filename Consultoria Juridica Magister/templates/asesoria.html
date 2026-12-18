@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Áreas de Práctica Legal</h1>
+        <p class="page-subtitle">Consultoría y asesoramiento jurídico especializado en todas las ramas del Derecho</p>
+    </div>
+</section>
+
+<!-- CATÁLOGO COMPLETO DE MATERIAS -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Servicios Jurídicos</span>
+            <h2 class="section-title">Consultoría y Asesoramiento Legal</h2>
+            <p class="section-subtitle">Brindamos patrocinio procesal, asesoría preventiva y gestión ante entidades públicas y privadas.</p>
+            <div class="gold-divider"></div>
+        </div>
+
+        <!-- Solo títulos: al hacer clic se abre el panel con los servicios -->
+        <div class="areas-grid">
+            {% for a in areas %}
+            <button type="button" class="area-card" data-open-area="{{ a.id }}" aria-haspopup="dialog">
+                <span class="area-media">
+                    <img src="{{ url_for('static', filename=a.imagen) }}" alt="{{ a.titulo }}" loading="lazy">
+                    <span class="area-summary"><span>{{ a.resumen }}</span></span>
+                </span>
+                <span class="area-body">
+                    <span class="practice-tag">{{ a.etiqueta }}</span>
+                    <h3>{{ a.titulo }}</h3>
+                    <span class="area-desc">{{ a.descripcion }}</span>
+                </span>
+                <span class="area-card-foot">
+                    <span class="area-link">Explorar servicios <span class="area-arrow" aria-hidden="true">→</span></span>
+                </span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- TRÁMITES FRECUENTES Y FORMULARIO -->
+<section class="section section-alt" id="solicitar">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Atención Directa</span>
+            <h2 class="section-title">Trámites Frecuentes y Solicitud en Línea</h2>
+            <p class="section-subtitle">Seleccione un trámite o complete el formulario para que un especialista evalúe su caso.</p>
+            <div class="gold-divider"></div>
+        </div>
+
+        {% set TRAMITE_IMG = {
+            'Compraventa de inmuebles': 'compraventa-inmuebles',
+            'Saneamiento físico-legal': 'saneamiento-fisico-legal',
+            'Divorcio y separación': 'divorcio-separacion',
+            'Pensión de alimentos y tenencia': 'pension-alimentos-tenencia',
+            'Sucesión intestada y testamentos': 'sucesion-testamentos',
+            'Constitución de empresa (S.A.C. / E.I.R.L.)': 'constitucion-empresa',
+            'Defensa penal e investigación fiscal': 'defensa-penal',
+            'Beneficios sociales y despido': 'beneficios-laborales'
+        } %}
+        {% set TRAMITE_INFO = {
+            'Compraventa de inmuebles': {
+                'detalle': 'Le acompañamos en la compra o venta de su inmueble para que la operación sea segura de principio a fin, evitando cargas ocultas, deudas o problemas de titularidad.',
+                'incluye': ['Estudio de títulos y revisión de cargas y gravámenes en SUNARP', 'Redacción de la minuta de compraventa', 'Elevación a escritura pública ante notario', 'Inscripción de la transferencia en Registros Públicos'],
+                'documentos': ['DNI y estado civil de comprador y vendedor', 'Título de propiedad o partida registral', 'Constancia de pago de impuesto predial y arbitrios']
+            },
+            'Saneamiento físico-legal': {
+                'detalle': 'Regularizamos la situación legal y física de su predio para que figure correctamente a su nombre y pueda venderlo, heredarlo o usarlo como garantía.',
+                'incluye': ['Inscripción de predios en SUNARP', 'Prescripción adquisitiva de dominio', 'Rectificación de áreas y linderos', 'Coordinación con municipalidad y registros'],
+                'documentos': ['DNI del propietario o poseedor', 'Documentos que acrediten la posesión o propiedad', 'Planos, memoria descriptiva y recibos de servicios o impuestos del predio']
+            },
+            'Divorcio y separación': {
+                'detalle': 'Orientamos y patrocinamos su divorcio por la vía que corresponda a su caso, cuidando los acuerdos sobre hijos, bienes y alimentos.',
+                'incluye': ['Evaluación de la vía: municipal, notarial o judicial', 'Redacción de acuerdos de tenencia, régimen de visitas y alimentos', 'Liquidación de la sociedad de gananciales', 'Presentación y seguimiento del trámite hasta su inscripción'],
+                'documentos': ['DNI de ambos cónyuges', 'Partida de matrimonio actualizada', 'Partidas de nacimiento de los hijos, si los hay', 'Documentos de los bienes comunes']
+            },
+            'Pensión de alimentos y tenencia': {
+                'detalle': 'Defendemos el bienestar de los menores: iniciamos o respondemos demandas de alimentos, y solicitamos tenencia o un régimen de visitas adecuado.',
+                'incluye': ['Demanda de alimentos', 'Aumento, reducción o exoneración de pensión', 'Tenencia y régimen de visitas', 'Seguimiento de la ejecución de la sentencia'],
+                'documentos': ['DNI de los padres', 'Partida de nacimiento del menor', 'Pruebas de gastos del menor y de los ingresos del obligado']
+            },
+            'Sucesión intestada y testamentos': {
+                'detalle': 'Tramitamos la herencia de manera ordenada, ya sea con o sin testamento, hasta dejar los bienes inscritos a nombre de los herederos.',
+                'incluye': ['Declaratoria de herederos notarial o judicial', 'Elaboración y protocolización de testamentos', 'Inscripción de la sucesión en SUNARP', 'Partición y división de bienes'],
+                'documentos': ['Partida de defunción del causante', 'DNI y partidas que acrediten el parentesco de los herederos', 'Certificado de búsqueda de testamento y datos de los bienes']
+            },
+            'Constitución de empresa (S.A.C. / E.I.R.L.)': {
+                'detalle': 'Formalizamos su negocio con la estructura legal que mejor se ajuste a su proyecto, desde la minuta hasta la obtención de su RUC.',
+                'incluye': ['Asesoría para elegir entre S.A.C., E.I.R.L. u otra forma societaria', 'Búsqueda y reserva del nombre', 'Minuta y escritura pública', 'Inscripción en SUNARP y obtención del RUC'],
+                'documentos': ['DNI de los socios o titular', 'Aporte de capital y objeto social', 'Dirección del domicilio fiscal']
+            },
+            'Defensa penal e investigación fiscal': {
+                'detalle': 'Asumimos su defensa técnica desde las primeras diligencias para proteger sus derechos, ya sea como investigado, imputado o agraviado.',
+                'incluye': ['Defensa en fiscalía y en comisaría', 'Patrocinio en juzgados penales y audiencias', 'Medidas de protección, impugnaciones y recursos', 'Asesoría para denuncias y querellas'],
+                'documentos': ['DNI', 'Citaciones, notificaciones o disposiciones fiscales recibidas', 'Cualquier prueba o documento relacionado con los hechos']
+            },
+            'Beneficios sociales y despido': {
+                'detalle': 'Defendemos sus derechos laborales: calculamos lo que le corresponde y reclamamos ante su empleador o ante la autoridad competente.',
+                'incluye': ['Cálculo y liquidación de beneficios sociales', 'Demanda por despido arbitrario o reposición laboral', 'Denuncias y defensa ante SUNAFIL', 'Conciliación y negociación con el empleador'],
+                'documentos': ['DNI', 'Contrato, boletas de pago y carta de despido o renuncia', 'Constancias de trabajo o cualquier comunicación con el empleador']
+            }
+        } %}
+
+        <div class="tramites-grid">
+            {% for t in tramites %}
+            <div class="tramite-card" data-tramite-card="{{ t.id }}">
+                {% if TRAMITE_IMG.get(t.titulo) %}
+                <div class="tramite-media">
+                    <img src="{{ url_for('static', filename='img/tramites/' ~ TRAMITE_IMG[t.titulo] ~ '.jpg') }}" alt="{{ t.titulo }}" loading="lazy">
+                </div>
+                {% endif %}
+                <div class="tramite-body">
+                    <div>
+                        <span class="tramite-cat">{{ t.categoria }}</span>
+                        <h4>{{ t.titulo }}</h4>
+                        <p>{{ t.descripcion }}</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-dark btn-select-tramite" data-tramite="{{ t.id }}" aria-controls="tramite-detalle-{{ t.id }}" aria-expanded="false">Seleccionar Trámite</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Detalle del trámite seleccionado (se muestra debajo de las tarjetas) -->
+        <div class="tramite-detalle-wrap" id="tramite-detalle-wrap">
+            {% for t in tramites %}
+            {% set info = TRAMITE_INFO.get(t.titulo) %}
+            <article class="tramite-detalle" id="tramite-detalle-{{ t.id }}" data-tramite-detalle="{{ t.id }}" hidden aria-live="polite">
+                {% if TRAMITE_IMG.get(t.titulo) %}
+                <div class="tramite-detalle-media">
+                    <img src="{{ url_for('static', filename='img/tramites/' ~ TRAMITE_IMG[t.titulo] ~ '.jpg') }}" alt="{{ t.titulo }}">
+                </div>
+                {% endif %}
+                <div class="tramite-detalle-body">
+                    <span class="tramite-cat">{{ t.categoria }}</span>
+                    <h3>{{ t.titulo }}</h3>
+                    <p class="tramite-detalle-lead">{{ info.detalle if info else t.descripcion }}</p>
+                    {% if info %}
+                    <div class="tramite-detalle-cols">
+                        <div>
+                            <h5>¿Qué incluye?</h5>
+                            <ul>{% for i in info.incluye %}<li>{{ i }}</li>{% endfor %}</ul>
+                        </div>
+                        <div>
+                            <h5>Documentos que suelen requerirse</h5>
+                            <ul>{% for d in info.documentos %}<li>{{ d }}</li>{% endfor %}</ul>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="tramite-detalle-actions">
+                        <button type="button" class="btn btn-primary btn-solicitar-tramite" data-tramite="{{ t.id }}">Solicitar Trámite</button>
+                        <button type="button" class="btn btn-outline-dark btn-cerrar-tramite">Cerrar</button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="form-card" id="formulario-solicitud" style="max-width: 760px; margin: 0 auto;">
+            <h3 class="form-title">Solicitud de Servicio Jurídico</h3>
+            <p class="form-subtitle">Complete sus datos y describa brevemente su consulta. Le responderemos en menos de 24 horas.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if usuario_actual %}
+            <form method="POST" action="{{ url_for('asesoria') }}#solicitar">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <div class="form-group">
+                    <label class="form-label" for="tramite">Servicio o Trámite Requerido *</label>
+                    <select id="tramite" name="tramite" class="form-control" required>
+                        <option value="" disabled {% if not val.tramite %}selected{% endif %}>Seleccione el servicio que necesita...</option>
+                        {% for t in tramites %}
+                        <option value="{{ t.id }}" {% if val.tramite == t.id %}selected{% endif %}>{{ t.categoria }} — {{ t.titulo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="sol-nombre">Nombre Completo *</label>
+                        <input type="text" id="sol-nombre" name="nombre" class="form-control" required value="{{ val.nombre }}" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sol-telefono">Teléfono / WhatsApp *</label>
+                        <input type="tel" id="sol-telefono" name="telefono" class="form-control" required value="{{ val.telefono }}" placeholder="Ej. 987 654 321">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="sol-email">Correo Electrónico *</label>
+                    <input type="email" id="sol-email" name="email" class="form-control" required value="{{ val.email }}" placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="sol-detalle">Descripción de su Caso *</label>
+                    <textarea id="sol-detalle" name="detalle" rows="5" class="form-control" required placeholder="Explique brevemente los hechos o el trámite que desea realizar...">{{ val.detalle }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Enviar Solicitud de Servicio</button>
+            </form>
+            {% else %}
+            <div class="login-gate">
+                <p>Para enviar una solicitud de servicio jurídico y conversar con nuestro equipo en el chat, necesita iniciar sesión.</p>
+                <div class="login-gate-actions">
+                    <a class="btn btn-primary" href="{{ url_for('login', next=url_for('asesoria')) }}">Iniciar Sesión</a>
+                    <a class="btn btn-outline-dark" href="{{ url_for('registro') }}">Crear Cuenta</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+{% macro icono(nombre) -%}
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if nombre == 'scale' %}<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/>
+{%- elif nombre == 'home' %}<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>
+{%- elif nombre == 'shield' %}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
+{%- elif nombre == 'briefcase' %}<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>
+{%- elif nombre == 'stamp' %}<path d="M8 3h8v6l2 3v3H6v-3l2-3V3zM5 21h14"/>
+{%- else %}<path d="M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2M3 21h18"/>{% endif %}</svg>
+{%- endmacro %}
+
+<!-- PANELES DE SERVICIOS (uno por materia) -->
+{% for a in areas %}
+<div class="area-modal" id="modal-{{ a.id }}" role="dialog" aria-modal="true" aria-labelledby="titulo-{{ a.id }}" hidden>
+    <div class="area-modal-panel">
+        <div class="area-modal-top">
+            <span class="area-crumb">Asesoría / {{ a.titulo }}</span>
+            <button type="button" class="area-close" data-close-area aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="area-modal-body">
+            <!-- Vista 1: lista de servicios -->
+            <div class="area-view" data-view="list">
+                <div class="area-head">
+                    <span class="area-head-icon">{{ icono(a.icono) }}</span>
+                    <div>
+                        <span class="area-eyebrow">{{ a.etiqueta }}</span>
+                        <h2 id="titulo-{{ a.id }}">{{ a.titulo }}</h2>
+                        <p>Elija uno para conocer su información.</p>
+                    </div>
+                </div>
+                <div class="svc-grid">
+                    {% for s in a.servicios %}
+                    <button type="button" class="svc-tile" data-open-service="{{ s.id }}">
+                        <span class="svc-tile-icon">{{ icono(a.icono) }}</span>
+                        <h4>{{ s.titulo }}</h4>
+                        <p>{{ s.descripcion }}</p>
+                        <span class="svc-tile-link">Ver información <span aria-hidden="true">→</span></span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Vista 2: detalle de cada servicio -->
+            {% for s in a.servicios %}
+            <div class="area-view svc-detail" data-view="{{ s.id }}" hidden>
+                <button type="button" class="svc-back" data-back-list>← Volver a los servicios</button>
+                <span class="area-eyebrow">{{ a.titulo }}</span>
+                <h2>{{ s.titulo }}</h2>
+                <p class="svc-desc">{{ s.descripcion }}</p>
+                <h5>Qué incluye</h5>
+                <ul class="svc-incluye">
+                    {% for i in s.incluye %}<li>{{ i }}</li>{% endfor %}
+                </ul>
+                <div class="svc-actions">
+                    <a class="btn btn-gold" href="{{ url_for('contacto', area=a.idx, servicio=s.idx) }}#consulta">Consultar este servicio</a>
+                    <span class="svc-note">Le llevará al formulario de contacto con el mensaje ya escrito.</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
