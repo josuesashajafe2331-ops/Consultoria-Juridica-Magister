@@ -159,7 +159,7 @@ _AREAS = [
         ],
     },
     {
-        "titulo": "Corporativo, Empresarial y Concursal",
+        "titulo": "Especialidad Corporativo, Empresarial y Concursal",
         "concepto": "Esta materia comprende la vida jurídica de la empresa: su constitución, funcionamiento, gobierno corporativo, contratos y operaciones societarias. También incluye el Derecho Concursal, que ordena la reestructuración o salida del mercado de empresas con dificultades de pago.",
         "descripcion": "Constitución de empresas, contratos, gobierno corporativo y procesos concursales.",
         "imagen": "img/materias/corporativo.jpg",
