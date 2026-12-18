@@ -232,7 +232,7 @@ def init_db():
                 Abogado(nombre="Alan Secién", cargo="Abogado Asociado", especialidad="Especialidad Civil - Procesalista", descripcion="Litigios civiles y estrategia procesal.", imagen="PROCESALISTA.png", orden=7),
                 Abogado(nombre="Adriana", cargo="Abogada Asociada", especialidad="Especialidad Notarial - Registral", descripcion="Maestría en derecho notarial y registral.", imagen="ADRIANA.png", orden=8),
                 Abogado(nombre="Javier Valladares", cargo="Abogado Asociado", especialidad="Especialidad Notarial y Registral", descripcion="Saneamiento de predios y actos notariales.", imagen="DR.JAVIER VALLADARES.png", orden=9),
-                Abogado(nombre="Tatiana Jimenez Calvi", cargo="Abogada Asociada", especialidad="Especialidad Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
+                Abogado(nombre="Tatiana Jimenez", cargo="Abogada Asociada", especialidad="Especialidad Civil", descripcion="Asesoría en derecho civil y patrimonial.", imagen="ABOGADATATIANA.png", orden=10),
                 Abogado(nombre="Carlos Bazán Valladares", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Especialista en derecho procesal penal.", imagen="MATERIAPENAL.png", orden=12),
                 Abogado(nombre="Amado Cceya Sevincha", cargo="Abogado Asociado", especialidad="Especialidad Penal", descripcion="Defensa penal y litigación estratégica.", imagen="ESPECIALIDADPENAL.png", orden=13),
                 Abogado(nombre="Especialista Constitucional", cargo="Abogado Asociado", especialidad="Especialidad Constitucional", descripcion="Procesos constitucionales y tutela de derechos.", imagen="CONSTITUCIONALISTA.png", orden=14),
