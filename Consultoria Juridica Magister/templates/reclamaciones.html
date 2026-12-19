@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Libro de Reclamaciones Virtual</h1>
+        <p class="page-subtitle">Cuéntenos su queja o reclamo y le atenderemos por chat</p>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="form-card reclamo-card" id="reclamo">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if not usuario_actual %}
+            <div class="login-gate login-gate-inline">
+                <p><strong>Debe iniciar sesión para rellenar y enviar este formulario.</strong></p>
+                <div class="login-gate-actions">
+                    <a class="btn btn-primary" href="{{ url_for('login', next=url_for('reclamaciones')) }}">Iniciar Sesión</a>
+                    <a class="btn btn-outline-dark" href="{{ url_for('registro') }}">Crear Cuenta</a>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="reclamo-proveedor">
+                <p><strong>Proveedor:</strong> {{ empresa.razon_social }} · <strong>RUC:</strong> {{ empresa.ruc }}</p>
+                <p><strong>Domicilio:</strong> {{ empresa.direccion }}</p>
+                <p class="reclamo-ayuda">Al enviar este formulario se genera una hoja con un <strong>código correlativo automático</strong> (formato LRV-AAAA-NNNNNN) que se le mostrará en pantalla.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('reclamaciones') }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <fieldset class="reclamo-fields" {% if not usuario_actual %}disabled{% endif %}>
+                    <div class="form-group">
+                        <label class="form-label" for="nombre">Nombres y apellidos *</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" required autocomplete="name" value="{{ form_data.get('nombre', '') }}">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="tipo_documento">Tipo de documento *</label>
+                            <select id="tipo_documento" name="tipo_documento" class="form-control" required>
+                                {% for v, e in [('DNI','DNI'),('CE','Carné de Extranjería'),('RUC','RUC')] %}
+                                <option value="{{ v }}" {% if form_data.get('tipo_documento') == v %}selected{% endif %}>{{ e }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="numero_documento">N.º de documento *</label>
+                            <input type="text" id="numero_documento" name="numero_documento" class="form-control" required maxlength="12" inputmode="numeric" value="{{ form_data.get('numero_documento', '') }}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="domicilio">Domicilio *</label>
+                        <input type="text" id="domicilio" name="domicilio" class="form-control" required maxlength="250" autocomplete="street-address" value="{{ form_data.get('domicilio', '') }}">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" class="form-control" required inputmode="tel" value="{{ form_data.get('telefono', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" class="form-control" required value="{{ form_data.get('email', '') }}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="especialidad">Especialidad / servicio *</label>
+                        <select id="especialidad" name="especialidad" class="form-control" required>
+                            <option value="" disabled {% if not form_data.get('especialidad') %}selected{% endif %}>Seleccione una especialidad...</option>
+                            {% for valor, etiqueta in opciones %}
+                            <option value="{{ valor }}" {% if form_data.get('especialidad') == valor %}selected{% endif %}>{{ etiqueta }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <span class="form-label">Tipo de mensaje *</span>
+                        <div class="reclamo-tipos">
+                            <label><input type="radio" name="tipo" value="queja" required {% if form_data.get('tipo') == 'queja' %}checked{% endif %}> Queja</label>
+                            <label><input type="radio" name="tipo" value="reclamo" required {% if form_data.get('tipo') == 'reclamo' %}checked{% endif %}> Reclamo</label>
+                        </div>
+                        <p class="reclamo-ayuda"><strong>Reclamo:</strong> disconformidad con el servicio recibido. <strong>Queja:</strong> malestar por la atención recibida.</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" maxlength="2000" class="form-control" required>{{ form_data.get('mensaje', '') }}</textarea>
+                    </div>
+                    <div class="clausula-datos">
+                        <p><strong>Información sobre el tratamiento de sus datos personales.</strong>
+                            Titular del banco de datos: <strong>{{ empresa.razon_social }}</strong>, RUC {{ empresa.ruc }}, domicilio en {{ empresa.direccion }}.
+                            Usaremos sus datos solo para atender su queja o reclamo, conforme a la
+                            <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Política de Privacidad</a>.
+                            Derechos ARCO: <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a>.</p>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="acepto" name="acepto" value="1" required>
+                        <label for="acepto">Declaro que la información brindada es verdadera y acepto que {{ empresa.razon_social }} trate mis datos para atender mi queja o reclamo, según la <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Política de Privacidad</a>. *</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Enviar</button>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

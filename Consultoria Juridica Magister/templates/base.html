@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="{{ empresa.razon_social }} - Excelencia legal y compromiso profesional en Lima - Perú.">
+    <meta property="og:site_name" content="{{ empresa.razon_social }}">
+    <meta property="og:title" content="{{ empresa.razon_social }} | {{ titulo }}">
+    <meta property="og:locale" content="es_PE">
+    <title>{{ empresa.razon_social }} | {{ titulo }}</title>
+    {# Las tipografías se sirven desde nuestro propio dominio (static/fonts): no se contacta a Google antes del consentimiento. #}
+    <link rel="preload" href="{{ url_for('static', filename='fonts/plus-jakarta-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <img src="{{ url_for('static', filename='img/Logotipo.png') }}" alt="Logotipo de {{ empresa.razon_social }}" class="logo-img">
+                <div class="logo-text">
+                    <h1>Consultoría Jurídica</h1>
+                    <p>Magister Saraya S.A.C.</p>
+                </div>
+            </a>
+
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="{{ url_for('index') }}" class="nav-link {% if pagina == 'inicio' %}active{% endif %}">Inicio</a></li>
+                    <li><a href="{{ url_for('index') }}#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="{{ url_for('abogados') }}" class="nav-link {% if pagina == 'abogados' %}active{% endif %}">Abogados</a></li>
+                    <li><a href="{{ url_for('asesoria') }}" class="nav-link {% if pagina == 'asesoria' %}active{% endif %}">Asesoría</a></li>
+                    <li><a href="{{ url_for('asesoramiento') }}" class="nav-link {% if pagina == 'asesoramiento' %}active{% endif %}">Instituciones</a></li>
+                    <li><a href="{{ url_for('ubicacion') }}" class="nav-link {% if pagina == 'ubicacion' %}active{% endif %}">Ubicación</a></li>
+                    <li><a href="{{ url_for('contacto') }}" class="nav-link {% if pagina == 'contacto' %}active{% endif %}">Contacto</a></li>
+                </ul>
+
+                <div class="nav-auth">
+                    {% if usuario_actual %}
+                        {% if usuario_actual.rol == 'admin' %}
+                            <a href="{{ url_for('admin') }}" class="auth-btn auth-btn-admin">Panel Admin</a>
+                        {% endif %}
+                        {% if usuario_actual.rol != 'admin' %}<span class="nav-user">Hola, {{ usuario_actual.nombre.split()[0] }}</span>{% endif %}
+                        <a href="{{ url_for('logout') }}" class="auth-btn">Salir</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="auth-btn {% if pagina in ['login', 'registro'] %}active{% endif %}">Iniciar Sesión</a>
+                    {% endif %}
+                </div>
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+
+    {% if usuario_actual %}
+    <!-- CHAT CON EL STAFF -->
+    <button type="button" class="chat-launcher" id="chat-launcher" aria-label="Abrir chat con {{ empresa.nombre_corto }}" hidden>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <span class="chat-badge" id="chat-badge" hidden>0</span>
+    </button>
+    <section class="chat-widget" id="chat-widget" aria-label="Chat con {{ empresa.nombre_corto }}" hidden>
+        <header class="cw-head">
+            <div class="cw-id">
+                <span class="cw-avatar">MG</span>
+                <div>
+                    <strong>{{ empresa.nombre_corto }}</strong>
+                    <span class="cw-status" id="cw-status">Conversemos</span>
+                </div>
+            </div>
+            <div class="cw-btns">
+                <button type="button" class="cw-btn" id="cw-cerrar">Cerrar chat</button>
+                <button type="button" class="cw-btn cw-btn-dark" id="cw-finalizar">Finalizar chat</button>
+            </div>
+        </header>
+        <div class="cw-tabs" id="cw-tabs"></div>
+        <div class="cw-body" id="cw-body"></div>
+        <div class="cw-vacio" id="cw-vacio" hidden></div>
+        <form class="cw-form" id="cw-form" autocomplete="off">
+            <input type="text" id="cw-input" placeholder="Escribe tu mensaje..." maxlength="2000">
+            <button type="submit" id="cw-enviar" aria-label="Enviar">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+            </button>
+        </form>
+        <p class="cw-error" id="cw-error"></p>
+        <p class="cw-aviso">Este chat ofrece orientación preliminar y no constituye patrocinio ni mandato. Tus datos serán tratados por <strong>{{ empresa.razon_social }}</strong> (RUC {{ empresa.ruc }}, {{ empresa.direccion }}) conforme a nuestra <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Política de Privacidad</a>. Derechos ARCO: <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a>.</p>
+        <a class="cw-wa" href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener">¿Prefieres WhatsApp? Continúa por ahí →</a>
+    </section>
+    {% endif %}
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="{{ empresa.whatsapp_url }}" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <img src="{{ url_for('static', filename='img/WhatsApp.png') }}" alt="WhatsApp">
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid footer-grid-4">
+            <div class="footer-brand">
+                <h2>Consultoría Jurídica</h2>
+                <span>Magister Saraya S.A.C.</span>
+                <p class="footer-text">Tenemos 25 años ofreciendo una práctica profesional basada en la excelencia, compromiso e innovación en nuestras soluciones.</p>
+                <p class="footer-text">Con un equipo de alto nivel, especialización de nuestras prácticas y la cercanía con nuestros clientes.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul class="footer-list">
+                    <li><a href="{{ url_for('index') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('index') }}#nosotros">Nosotros</a></li>
+                    <li><a href="{{ url_for('abogados') }}">Staff de Abogados</a></li>
+                    <li><a href="{{ url_for('asesoria') }}">Áreas de Práctica</a></li>
+                    <li><a href="{{ url_for('asesoramiento') }}">Asesoramiento Institucional</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-col-empresa">
+                <h4>Información de la Empresa</h4>
+                <ul class="footer-list">
+                    <li class="footer-razon"><strong>{{ empresa.razon_social }}</strong></li>
+                    <li>RUC: {{ empresa.ruc }}</li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=Jr.+Carabaya+1128,+Cercado+de+Lima,+Per%C3%BA" target="_blank" rel="noopener">{{ empresa.direccion }}</a></li>
+                    <li><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
+                    <li><a href="tel:{{ empresa.telefono_tel }}">{{ empresa.telefono }}</a> · WhatsApp</li>
+                    <li class="footer-libro"><a href="{{ url_for('reclamaciones') }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg> Libro de Reclamaciones Virtual</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-list">
+                    <li><a href="{{ url_for('aviso_legal') }}">Aviso Legal</a></li>
+                    <li><a href="{{ url_for('terminos') }}">Términos y Condiciones</a></li>
+                    <li><a href="{{ url_for('privacidad') }}">Política de Privacidad</a></li>
+                    <li><a href="{{ url_for('cookies') }}">Política de Cookies</a></li>
+                    <li><button type="button" class="footer-linkbtn" data-cookie-settings>Configurar cookies</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© {{ current_year }} {{ empresa.razon_social }} · RUC {{ empresa.ruc }}. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES (Ley 29733 y D.S. 016-2024-JUS): las cookies no esenciales no se activan sin consentimiento -->
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-titulo" hidden>
+        <div class="cookie-banner-text">
+            <strong id="cookie-banner-titulo">Cookies y privacidad</strong>
+            <p>Usamos cookies técnicas, necesarias para que el sitio funcione. Con su permiso, también cookies de analítica, píxeles y widgets externos (como el mapa). Puede aceptarlas, rechazarlas o configurarlas; no se activan hasta que usted decida. Más información en la <a href="{{ url_for('cookies') }}">Política de Cookies</a>.</p>
+        </div>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn" data-cookie-action="rechazar">Rechazar</button>
+            <button type="button" class="cookie-btn" data-cookie-action="configurar">Configurar</button>
+            <button type="button" class="cookie-btn" data-cookie-action="aceptar">Aceptar</button>
+        </div>
+    </div>
+
+    <div class="cookie-modal" id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-titulo" hidden>
+        <div class="cookie-modal-panel">
+            <h2 id="cookie-modal-titulo">Configurar cookies</h2>
+            <p class="cookie-modal-sub">Elija qué categorías desea permitir. Puede cambiar su decisión en cualquier momento desde «Configurar cookies» en el pie de página.</p>
+
+            <div class="cookie-cat">
+                <label><span><strong>Técnicas (necesarias)</strong><small>Sesión, seguridad (CSRF) y guardado de esta preferencia. No se pueden desactivar.</small></span>
+                    <input type="checkbox" checked disabled></label>
+            </div>
+            <div class="cookie-cat">
+                <label><span><strong>Analítica</strong><small>Medición de visitas y uso del sitio para mejorarlo.</small></span>
+                    <input type="checkbox" id="cookie-analitica"></label>
+            </div>
+            <div class="cookie-cat">
+                <label><span><strong>Píxeles y publicidad</strong><small>Medición de campañas y contenidos personalizados.</small></span>
+                    <input type="checkbox" id="cookie-publicidad"></label>
+            </div>
+            <div class="cookie-cat">
+                <label><span><strong>Widgets externos</strong><small>Contenido de terceros incrustado, como el mapa de Google Maps.</small></span>
+                    <input type="checkbox" id="cookie-externos"></label>
+            </div>
+
+            <div class="cookie-modal-actions">
+                <button type="button" class="cookie-btn" data-cookie-action="rechazar">Rechazar todas</button>
+                <button type="button" class="cookie-btn" data-cookie-action="guardar">Guardar mi selección</button>
+                <button type="button" class="cookie-btn" data-cookie-action="aceptar">Aceptar todas</button>
+            </div>
+        </div>
+    </div>
+
+    {# Scripts no esenciales: solo se ejecutan si el usuario aceptó la categoría (type="text/plain" + data-consent). #}
+    {% if ga_id %}
+    <script type="text/plain" data-consent="analitica" src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}" async></script>
+    <script type="text/plain" data-consent="analitica">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date()); gtag('config', '{{ ga_id }}', { anonymize_ip: true });
+    </script>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/cookies.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

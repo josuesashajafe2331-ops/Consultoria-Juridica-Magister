@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-title">Reserva de consulta online</h1>
+        <p class="page-subtitle">Orientación jurídica preliminar con un abogado de {{ empresa.nombre_corto }}</p>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="form-card reserva-card">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if not usuario_actual %}
+            <div class="login-gate login-gate-inline">
+                <p><strong>Debe iniciar sesión para reservar.</strong></p>
+                <div class="login-gate-actions">
+                    <a class="btn btn-primary" href="{{ url_for('login', next=url_for('reserva')) }}">Iniciar Sesión</a>
+                    <a class="btn btn-outline-dark" href="{{ url_for('registro') }}">Crear Cuenta</a>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="precio-box">
+                <span class="precio-etiqueta">Precio final</span>
+                <span class="precio-monto">{{ fmt(precio) }}</span>
+                <span class="precio-nota">Soles (S/), IGV (18 %) incluido. Base imponible {{ fmt(desglose.base) }} + IGV {{ fmt(desglose.igv) }}. Sin cargos adicionales. No incluye tasas judiciales ni aranceles notariales o registrales (ver <a href="{{ url_for('terminos') }}" target="_blank" rel="noopener">Términos y Condiciones</a>).</span>
+            </div>
+
+            <form method="POST" action="{{ url_for('reserva') }}" id="form-reserva" data-umbral="{{ umbral }}" data-total="{{ precio }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <fieldset class="reclamo-fields" {% if not usuario_actual %}disabled{% endif %}>
+
+                    <div class="form-group">
+                        <span class="form-label">Medio de pago *</span>
+                        <div class="reclamo-tipos reclamo-tipos-col">
+                            {% for clave, etiqueta in metodos.items() %}
+                            <label><input type="radio" name="metodo_pago" value="{{ clave }}" required {% if form_data.get('metodo_pago') == clave %}checked{% endif %}> {{ etiqueta }}</label>
+                            {% endfor %}
+                        </div>
+                        <p class="reclamo-ayuda">Al confirmar la reserva le enviaremos las instrucciones de pago. Su reserva queda confirmada cuando verifiquemos el pago.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label">Comprobante de pago electrónico *</span>
+                        <div class="reclamo-tipos">
+                            <label><input type="radio" name="comprobante_tipo" value="boleta" required {% if form_data.get('comprobante_tipo') == 'boleta' %}checked{% endif %}> Boleta de Venta Electrónica</label>
+                            <label><input type="radio" name="comprobante_tipo" value="factura" required {% if form_data.get('comprobante_tipo') == 'factura' %}checked{% endif %}> Factura Electrónica</label>
+                        </div>
+                    </div>
+
+                    <div class="comprobante-grupo" data-grupo="boleta">
+                        <p class="reclamo-ayuda">{% if precio > umbral %}Por ser un importe mayor a S/ 700, el DNI y el nombre completo son <strong>obligatorios</strong>.{% else %}El DNI y el nombre son opcionales hasta S/ 700; se vuelven obligatorios si el importe supera ese monto.{% endif %}</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="boleta_dni">DNI {% if precio > umbral %}*{% endif %}</label>
+                                <input type="text" id="boleta_dni" name="boleta_dni" class="form-control" inputmode="numeric" pattern="\d{8}" maxlength="8" value="{{ form_data.get('boleta_dni', '') }}">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="boleta_nombre">Nombre completo {% if precio > umbral %}*{% endif %}</label>
+                                <input type="text" id="boleta_nombre" name="boleta_nombre" class="form-control" maxlength="200" value="{{ form_data.get('boleta_nombre', '') }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comprobante-grupo" data-grupo="factura">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="factura_ruc">RUC *</label>
+                                <input type="text" id="factura_ruc" name="factura_ruc" class="form-control" inputmode="numeric" pattern="(10|20)\d{9}" maxlength="11" value="{{ form_data.get('factura_ruc', '') }}">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="factura_razon_social">Razón social *</label>
+                                <input type="text" id="factura_razon_social" name="factura_razon_social" class="form-control" maxlength="200" value="{{ form_data.get('factura_razon_social', '') }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="factura_domicilio">Domicilio fiscal</label>
+                            <input type="text" id="factura_domicilio" name="factura_domicilio" class="form-control" maxlength="250" value="{{ form_data.get('factura_domicilio', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="comprobante_email">Correo para enviar el comprobante *</label>
+                        <input type="email" id="comprobante_email" name="comprobante_email" class="form-control" required value="{{ form_data.get('comprobante_email', '') }}">
+                    </div>
+
+                    {% with prefijo='res', con_terminos=True, con_boletin=True %}{% include '_consentimientos.html' %}{% endwith %}
+
+                    <button type="submit" class="btn btn-primary btn-full">Reservar por {{ fmt(precio) }}</button>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var form = document.getElementById('form-reserva');
+    if (!form) return;
+    var obligatorioBoleta = parseFloat(form.dataset.total) > parseFloat(form.dataset.umbral);
+    function actualizar() {
+        var tipo = (form.querySelector('input[name="comprobante_tipo"]:checked') || {}).value;
+        form.querySelectorAll('.comprobante-grupo').forEach(function (g) {
+            var activo = g.dataset.grupo === tipo;
+            g.hidden = !activo;
+            g.querySelectorAll('input').forEach(function (i) {
+                var requerido = activo && (g.dataset.grupo === 'factura' ? i.id !== 'factura_domicilio' : obligatorioBoleta);
+                i.required = requerido;
+                i.disabled = !activo;
+            });
+        });
+    }
+    form.addEventListener('change', actualizar);
+    actualizar();
+})();
+</script>
+
+{% endblock %}

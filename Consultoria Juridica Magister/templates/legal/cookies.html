@@ -1,0 +1,38 @@
+<p class="legal-intro">Una cookie es un pequeño archivo que el sitio guarda en su navegador. Usamos solo las cookies técnicas indispensables sin pedirle permiso; el resto (analítica, píxeles y widgets externos) <strong>solo se activa si usted las acepta</strong>, conforme a la Ley N.º 29733 y el D.S. N.º 016-2024-JUS.</p>
+
+<h2>1. Cómo gestionar su elección</h2>
+<p>La primera vez que entra al sitio verá un aviso con las opciones <strong>Aceptar</strong>, <strong>Rechazar</strong> y <strong>Configurar</strong>. Rechazar es tan fácil como aceptar y no limita el uso del sitio. Puede cambiar su decisión cuando quiera:</p>
+<p><button type="button" class="btn btn-outline-dark" data-cookie-settings>Configurar cookies</button></p>
+<p>También puede borrar o bloquear cookies desde la configuración de su navegador.</p>
+
+<h2>2. Cookies técnicas (propias, necesarias)</h2>
+<div class="legal-tabla-wrap">
+<table class="legal-tabla">
+    <thead><tr><th>Cookie</th><th>Titular</th><th>Finalidad</th><th>Vigencia</th></tr></thead>
+    <tbody>
+        <tr><td><code>session</code></td><td>Propia</td><td>Mantiene su sesión iniciada y el token de seguridad (CSRF) de los formularios.</td><td>Hasta 8 horas o al cerrar sesión</td></tr>
+        <tr><td><code>cj_consent</code></td><td>Propia</td><td>Guarda su decisión sobre cookies para no volver a preguntarle.</td><td>12 meses</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>3. Cookies de terceros y no esenciales (solo con su consentimiento)</h2>
+<div class="legal-tabla-wrap">
+<table class="legal-tabla">
+    <thead><tr><th>Categoría</th><th>Tercero</th><th>Finalidad</th><th>Vigencia aproximada</th></tr></thead>
+    <tbody>
+        <tr><td>Widgets externos</td><td>Google Maps</td><td>Mostrar el mapa de nuestra oficina en la página «Ubicación». Google puede instalar sus propias cookies al cargar el mapa.</td><td>Según la política de Google</td></tr>
+        <tr><td>Analítica</td><td>Google Analytics (solo si el sitio lo tiene configurado)</td><td>Medir visitas y uso del sitio, de forma agregada, para mejorarlo.</td><td>Hasta 13–24 meses</td></tr>
+        <tr><td>Píxeles y publicidad</td><td>—</td><td>Actualmente el sitio no utiliza píxeles publicitarios. La categoría existe para que, si en el futuro se incorporan, no se activen sin su permiso.</td><td>—</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>4. Otros servicios de terceros</h2>
+<ul>
+    <li><strong>Tipografías:</strong> se sirven desde nuestro propio dominio; no se contacta a Google Fonts.</li>
+    <li><strong>WhatsApp:</strong> el botón es un simple enlace; solo cuando usted hace clic, WhatsApp trata sus datos según su propia política.</li>
+</ul>
+
+<h2>5. Más información</h2>
+<p>El tratamiento de datos personales se describe en la <a href="{{ url_for('privacidad') }}">Política de Privacidad</a>. Para consultas sobre cookies escriba a <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a>.</p>

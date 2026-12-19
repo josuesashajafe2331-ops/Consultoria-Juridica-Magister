@@ -1,0 +1,29 @@
+{# Cláusula informativa + casillas SIEMPRE desmarcadas por defecto (Ley 29733).
+   Variables opcionales: con_terminos (T&C obligatorio), con_boletin (casilla opcional separada). #}
+<div class="clausula-datos">
+    <p><strong>Información sobre el tratamiento de sus datos personales.</strong>
+        El titular del banco de datos es <strong>{{ empresa.razon_social }}</strong>, RUC {{ empresa.ruc }}, con domicilio en {{ empresa.direccion }}.
+        Trataremos sus datos para atender su solicitud o consulta y gestionar la relación con usted, conforme a nuestra
+        <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Política de Privacidad</a>.
+        Puede ejercer sus derechos de acceso, rectificación, cancelación y oposición (ARCO) escribiendo a
+        <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a>.</p>
+</div>
+
+<div class="checkbox-row">
+    <input type="checkbox" id="{{ prefijo|default('f') }}-privacidad" name="privacidad" value="1" required>
+    <label for="{{ prefijo|default('f') }}-privacidad">He leído y acepto la <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Política de Privacidad</a> y el tratamiento de mis datos personales para atender esta solicitud. *</label>
+</div>
+
+{% if con_terminos %}
+<div class="checkbox-row">
+    <input type="checkbox" id="{{ prefijo|default('f') }}-terminos" name="terminos" value="1" required>
+    <label for="{{ prefijo|default('f') }}-terminos">He leído y acepto los <a href="{{ url_for('terminos') }}" target="_blank" rel="noopener">Términos y Condiciones</a>. *</label>
+</div>
+{% endif %}
+
+{% if con_boletin %}
+<div class="checkbox-row checkbox-opcional">
+    <input type="checkbox" id="{{ prefijo|default('f') }}-boletin" name="boletin" value="1">
+    <label for="{{ prefijo|default('f') }}-boletin"><em>(Opcional)</em> Deseo recibir boletines y novedades jurídicas de {{ empresa.razon_social }} por correo electrónico. Puedo retirar este consentimiento en cualquier momento.</label>
+</div>
+{% endif %}

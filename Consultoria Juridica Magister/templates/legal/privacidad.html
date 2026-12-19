@@ -1,0 +1,63 @@
+<p class="legal-intro">Esta Política explica cómo {{ empresa.razon_social }} trata sus datos personales, conforme a la Ley N.º 29733, Ley de Protección de Datos Personales, y su Reglamento aprobado por el D.S. N.º 016-2024-JUS.</p>
+
+<h2>1. Titular del banco de datos</h2>
+<ul class="legal-datos">
+    <li><strong>Titular y responsable del tratamiento:</strong> {{ empresa.razon_social }}</li>
+    <li><strong>RUC:</strong> {{ empresa.ruc }}</li>
+    <li><strong>Domicilio:</strong> {{ empresa.direccion }}</li>
+    <li><strong>Correo para derechos ARCO y consultas:</strong> <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a></li>
+</ul>
+
+<h2>2. Banco de datos e inscripción ante la ANPD</h2>
+<p>Los datos se almacenan en el banco de datos personales denominado <strong>«Clientes, usuarios y consultas jurídicas»</strong>.
+{% if empresa.anpd_registro %}
+    Este banco de datos se encuentra inscrito en el Registro Nacional de Protección de Datos Personales de la Autoridad Nacional de Protección de Datos Personales (ANPD) con el código <strong>{{ empresa.anpd_registro }}</strong>.
+{% else %}
+    El titular gestiona su inscripción ante el Registro Nacional de Protección de Datos Personales de la Autoridad Nacional de Protección de Datos Personales (ANPD) del Ministerio de Justicia y Derechos Humanos. Una vez otorgado, el código de inscripción se publicará en esta sección.
+{% endif %}
+</p>
+
+<h2>3. Datos que tratamos</h2>
+<ul>
+    <li><strong>Identificación y contacto:</strong> nombres y apellidos, correo electrónico, teléfono, y, cuando corresponda, DNI, carné de extranjería o RUC y domicilio.</li>
+    <li><strong>Contenido de sus consultas:</strong> los hechos, documentos y mensajes que usted nos envía por formularios, chat o correo.</li>
+    <li><strong>Datos de cuenta:</strong> correo y contraseña (almacenada cifrada, nunca en texto legible).</li>
+    <li><strong>Datos de facturación:</strong> datos para boleta o factura electrónica y medio de pago elegido. No almacenamos números de tarjeta.</li>
+    <li><strong>Datos técnicos:</strong> cookies técnicas y, solo con su consentimiento, de analítica (ver <a href="{{ url_for('cookies') }}">Política de Cookies</a>).</li>
+</ul>
+<p>Si en sus consultas incluye datos sensibles (por ejemplo, de salud o procesos penales), los trataremos únicamente para la atención jurídica solicitada, con medidas de seguridad reforzadas.</p>
+
+<h2>4. Finalidades</h2>
+<ul>
+    <li>Atender sus solicitudes de servicio jurídico, consultas, reservas y chat (necesaria para prestar el servicio).</li>
+    <li>Gestionar su cuenta, contratos, cobros y la emisión de comprobantes electrónicos, y cumplir obligaciones tributarias y legales.</li>
+    <li>Atender quejas y reclamos registrados en el Libro de Reclamaciones Virtual.</li>
+    <li>Enviar <strong>boletines y novedades jurídicas</strong>, únicamente si marcó la casilla opcional y separada correspondiente. Puede retirar este consentimiento en cualquier momento sin afectar a los servicios contratados.</li>
+</ul>
+
+<h2>5. Base legal y consentimiento</h2>
+<p>Tratamos sus datos con su consentimiento libre, previo, expreso, informado e inequívoco (casillas que nunca vienen premarcadas), para la ejecución del servicio que usted solicita y para cumplir obligaciones legales. Conservamos la constancia de cada consentimiento (fecha, versión del texto y formulario de origen).</p>
+
+<h2>6. Plazo de conservación</h2>
+<p>Conservamos sus datos mientras dure la relación con usted y, después, por los plazos exigidos por la normativa civil, tributaria y de protección al consumidor, o hasta que ejerza su derecho de cancelación cuando proceda. Los datos del boletín se conservan hasta que usted retire su consentimiento.</p>
+
+<h2>7. Destinatarios, encargados y transferencias</h2>
+<p>No vendemos sus datos. Podemos compartirlos con proveedores que actúan por nuestra cuenta y bajo deber de confidencialidad: alojamiento y base de datos del sitio, pasarela de pagos o entidades financieras, proveedor de facturación electrónica (PSE/OSE) y SUNAT, cuando corresponda. Algunos de estos proveedores pueden estar fuera del Perú; en ese caso exigimos un nivel adecuado de protección conforme a la normativa. También podremos comunicar datos a autoridades cuando la ley lo requiera.</p>
+
+<h2>8. Derechos ARCO y otros derechos</h2>
+<p>Usted puede ejercer sus derechos de <strong>acceso, rectificación, cancelación y oposición (ARCO)</strong>, así como revocar su consentimiento y solicitar información sobre el tratamiento. Procedimiento:</p>
+<ol>
+    <li>Envíe un correo a <a href="mailto:{{ empresa.email_arco }}">{{ empresa.email_arco }}</a> (o presente una solicitud en {{ empresa.direccion }}) indicando: su nombre, el derecho que ejerce, la descripción del pedido y un medio de contacto.</li>
+    <li>Adjunte copia de su DNI (o documento equivalente) para verificar su identidad; si actúa por representante, el poder correspondiente.</li>
+    <li>Responderemos por el mismo medio dentro de los plazos previstos en la normativa de protección de datos personales. El ejercicio de estos derechos es gratuito.</li>
+</ol>
+<p>Si considera que no atendimos su solicitud adecuadamente, puede presentar un reclamo ante la Autoridad Nacional de Protección de Datos Personales (ANPD) del Ministerio de Justicia y Derechos Humanos.</p>
+
+<h2>9. Seguridad</h2>
+<p>Aplicamos medidas técnicas y organizativas razonables: contraseñas cifradas, protección contra falsificación de formularios (CSRF), conexión segura, control de acceso por roles y acceso restringido a la información de sus consultas.</p>
+
+<h2>10. Menores de edad</h2>
+<p>Nuestros servicios están dirigidos a personas mayores de 18 años. Si un menor requiere asesoría, debe ser realizada por su padre, madre o representante legal.</p>
+
+<h2>11. Cambios en esta política</h2>
+<p>Publicaremos cualquier cambio en esta página con su fecha y versión. Si el cambio altera las finalidades, solicitaremos de nuevo su consentimiento cuando corresponda.</p>

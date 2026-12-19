@@ -1,0 +1,31 @@
+<h2>1. Titular del sitio web</h2>
+<p>En cumplimiento de la normativa peruana de comercio electrónico y protección al consumidor, se informa que este sitio web es de titularidad de:</p>
+<ul class="legal-datos">
+    <li><strong>Razón social:</strong> {{ empresa.razon_social }}</li>
+    <li><strong>RUC:</strong> {{ empresa.ruc }}</li>
+    <li><strong>Domicilio fiscal y oficina:</strong> {{ empresa.direccion }}</li>
+    <li><strong>Correo electrónico oficial:</strong> <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
+    <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:{{ empresa.telefono_tel }}">{{ empresa.telefono }}</a></li>
+    <li><strong>Régimen:</strong> {{ empresa.regimen }}</li>
+</ul>
+
+<h2>2. Objeto y naturaleza de la información</h2>
+<p>El sitio presenta los servicios jurídicos de {{ empresa.razon_social }} y permite enviar solicitudes, consultas, mensajes por chat y registros en el Libro de Reclamaciones Virtual. La información publicada tiene carácter general e informativo y <strong>no constituye asesoría legal personalizada</strong> ni genera, por sí misma, una relación abogado-cliente. El patrocinio de un caso solo existe cuando se suscribe un contrato o convenio de honorarios específico.</p>
+
+<h2>3. Condiciones de uso</h2>
+<p>La persona usuaria se compromete a utilizar el sitio de forma lícita, a brindar información veraz y a no realizar actos que perjudiquen su funcionamiento, la seguridad de otros usuarios o los derechos del titular. El acceso a algunas funciones requiere crear una cuenta; las credenciales son personales y su custodia es responsabilidad de quien las crea.</p>
+
+<h2>4. Propiedad intelectual</h2>
+<p>Los textos, diseños, logotipos, imágenes, estructura y demás contenidos del sitio pertenecen a {{ empresa.razon_social }} o a sus licenciantes, y están protegidos por la normativa de propiedad intelectual (Decreto Legislativo N.º 822). Queda prohibida su reproducción, distribución, comunicación pública o transformación sin autorización previa y por escrito, salvo el uso personal y no comercial. Las condiciones de uso de documentos o modelos entregados a clientes se detallan en los <a href="{{ url_for('terminos') }}">Términos y Condiciones</a>.</p>
+
+<h2>5. Responsabilidad</h2>
+<p>Procuramos mantener la información actualizada, pero la normativa y la jurisprudencia cambian; por ello no garantizamos que todos los contenidos estén vigentes en todo momento. {{ empresa.razon_social }} no responde por decisiones tomadas únicamente con base en la información general del sitio, ni por interrupciones o fallas técnicas ajenas a su control. El sitio puede contener enlaces a páginas de terceros (por ejemplo, WhatsApp o Google Maps) cuyo contenido y políticas no controlamos.</p>
+
+<h2>6. Datos personales y cookies</h2>
+<p>El tratamiento de datos personales se rige por la <a href="{{ url_for('privacidad') }}">Política de Privacidad</a> y el uso de cookies por la <a href="{{ url_for('cookies') }}">Política de Cookies</a>. Puede modificar sus preferencias de cookies en cualquier momento desde el enlace «Configurar cookies» del pie de página.</p>
+
+<h2>7. Libro de Reclamaciones Virtual</h2>
+<p>Ponemos a su disposición un <a href="{{ url_for('reclamaciones') }}">Libro de Reclamaciones Virtual</a>, accesible desde el pie de página de todo el sitio. Cada hoja recibe un código correlativo automático y consigna nuestra razón social y RUC. Sin perjuicio de ello, el consumidor puede acudir al INDECOPI conforme al Código de Protección y Defensa del Consumidor (Ley N.º 29571).</p>
+
+<h2>8. Legislación aplicable y jurisdicción</h2>
+<p>Este aviso se rige por las leyes de la República del Perú. Para cualquier controversia, y salvo que la ley establezca un fuero distinto a favor del consumidor, las partes se someten a los jueces y tribunales del Cercado de Lima.</p>
